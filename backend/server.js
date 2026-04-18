@@ -3,14 +3,26 @@ dotenv.config()
 import mongoose from "mongoose" ;
 import express from "express"
 import cors from "cors"
-import { connectDB } from "./config/VibeChat.config";
+import { connectDB } from "./config/VibeChat.config.js";
+import authRoutes from "./routes/auth.routes.js"
+import uploadRoutes from "./routes/upload.routes.js"
+import cookieParser from "cookie-parser";
 
 const app = express()
 
 app.use(cors());
-app.use(express.json())
+app.use(express.json());
+app.use(cookieParser());
 
-const PORT =process.env.PORT || 5000
+app.use("/api/auth", authRoutes)
+app.use("/api/upload", uploadRoutes)
+
+app.get("/",(req,res)=>{
+    res.send("Welcome to VibeChat API")
+})
+
+
+const PORT =process.env.PORT || 4000
 
 connectDB()
 
