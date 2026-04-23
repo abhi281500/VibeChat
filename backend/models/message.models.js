@@ -12,6 +12,7 @@ const messageSchema = new mongoose.Schema({
   },
 
   text: String,
+  fileUrl: { type: String, default: "" },
 
   messageType: {
     type: String,
@@ -26,5 +27,7 @@ const messageSchema = new mongoose.Schema({
   }
 
 }, { timestamps: true });
+
+
 
 export const MessageModel = mongoose.model("Message", messageSchema);
